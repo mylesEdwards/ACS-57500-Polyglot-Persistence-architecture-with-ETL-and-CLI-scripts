@@ -1,28 +1,27 @@
 Lead Architect: Myles Edwards   
 
 Course: ACS575 Advanced Database Systems, Spring 2026   
-+1
+
 
 📌 Project Overview
 This project implements a Polyglot Persistence architecture to resolve resource contention in modern e-commerce systems. Traditional architectures force mission-critical transactions (OLTP) and heavy analytical workloads (OLAP) to compete for the same CPU and I/O resources. This prototype decouples these concerns into a hybrid system, ensuring that high-velocity behavioral event streams do not impact financial data integrity.  
-+4
+
 
 🏗️ System Architecture
 PostgreSQL (OLTP): A strict 3NF relational schema enforcing ACID compliance for financial ledgers and inventory using the Olist dataset.  
-+2
+
 
 MongoDB Atlas (OLAP): A distributed NoSQL document cluster built to absorb unstructured, high-velocity behavioral event logs from the Electronics dataset.  
-+2
+
 
 Python Middleware: A custom application layer that orchestrates the ETL pipeline and merges disparate datasets in-memory to generate hybrid business intelligence.  
-+1
 
 🚀 Technical Highlights
 The Data Bridge: Successfully resolved the Primary Key Divergence problem, merging 32-character Hex UUIDs (SQL) with 18-digit Numeric IDs (NoSQL) through an application-layer positional merge.  
-+1
+
 
 Integrity Enforcement: Utilized sequential orchestration in the ETL pipeline to respect strict foreign-key constraints during bulk-loading of un-sanitized CSV sources.  
-+1
+
 
 Advanced Metrics: The system calculates unique hybrid metrics such as "Revenue per View," extracting insights impossible to find in a single-database silo.  
 
